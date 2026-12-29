@@ -13,7 +13,7 @@
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .muted{color:var(--muted)}
 .ask{margin-top:24px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:2px solid var(--trace);margin:20px 0}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:2px solid var(--trace);margin:20px 0}
 [role=tab]{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;color:var(--muted);font:700 1rem var(--font);padding:12px 4px;cursor:pointer}
 [role=tab][aria-selected=true]{color:var(--fg);border-color:var(--neon)}
 .dor{margin:0 0 20px;font-size:1.1rem}
@@ -44,7 +44,30 @@ input,select,textarea{box-sizing:border-box;width:100%;background:var(--panel);c
 #st{color:var(--muted);min-height:1.5em;margin:12px 0 0}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding-block:32px}
 .social{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:20px}
-.social a{color:var(--fg);border:1px solid var(--neon);border-radius:8px;padding:12px 18px;text-decoration:none;font-weight:700;font-size:1rem}
+.social a{display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--fg);border:1px solid var(--neon);border-radius:8px;padding:12px 18px;text-decoration:none;font-weight:700;font-size:1rem;transition:background .15s,color .15s}
+.social a:hover{background:var(--neon);color:#04122a}
+.social a svg{width:18px;height:18px;flex-shrink:0}
+.social-top{margin:16px 0 0;gap:10px}
+.social-top a{padding:10px 16px;font-size:.95rem}
+.dl-list{display:grid;gap:14px}
+.dl-item{display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--panel);border:1px solid var(--trace);border-radius:8px;padding:16px 18px;transition:border-color .15s}
+.dl-item:hover{border-color:var(--neon)}
+.dl-info{min-width:0}
+.dl-info h3{margin:0;font-size:1.05rem}
+.dl-info p{margin:4px 0 6px;color:var(--muted);font-size:.95rem}
+.dl-meta{display:block;font-size:.78rem;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.dl-btn{box-sizing:border-box;flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--fg);border:1px solid var(--neon);border-radius:8px;padding:10px 16px;text-decoration:none;font:700 .95rem var(--font);white-space:nowrap;transition:background .15s,color .15s}
+.dl-btn:hover{background:var(--neon);color:#04122a}
+.dl-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.dl-note{margin:18px 0 0;font-size:.92rem}
+.dl-note a{color:var(--neon);text-decoration:none;font-weight:500}
+.dl-note a:hover{text-decoration:underline}
+.top-links{margin:16px 0 0}
+.top-links a{color:var(--muted);font-size:.92rem;text-decoration:none;border-bottom:1px solid var(--trace);padding-bottom:2px}
+.top-links a:hover{color:var(--neon);border-color:var(--neon)}
+@media (max-width:480px){.tabs{display:flex;justify-content:space-between}[role=tab]{flex:1 1 auto;font-size:.88rem;padding:12px 4px;white-space:nowrap}.dl-item{flex-direction:column;align-items:stretch}.dl-btn{width:100%}}
+@media (max-width:360px){[role=tab]{font-size:.82rem;padding:12px 2px}}
+@media (prefers-reduced-motion:reduce){.dl-item,.dl-btn,.social a{transition:none}}
 </style>
 </head>
 <body>
@@ -54,10 +77,40 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding-block:32px}
 <p class="sub">Consultor em Tecnologia da Informação</p>
 <p class="lead">Computador ou notebook com problema? Atendo na sua casa, em São Luís.</p>
 <a class="btn" href="#contato">Pedir atendimento</a>
+<nav class="social social-top" aria-label="Redes sociais"><a href="https://www.tiktok.com/@brunoarouche.ti" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>TikTok</a><a href="https://www.instagram.com/brunoarouche.ti/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a></nav>
+<p class="top-links"><a href="#downloads">Ir para downloads</a></p>
 </header>
 <main class="w">
-<section><h2>Serviços</h2><p class="muted">Para computadores e notebooks.</p>
-<div class="tabs" role="tablist" aria-label="Tipos de serviço"><button type="button" role="tab" id="t-software" aria-controls="p-software" aria-selected="true">Software</button><button type="button" role="tab" id="t-hardware" aria-controls="p-hardware" aria-selected="false">Hardware</button><button type="button" role="tab" id="t-redes" aria-controls="p-redes" aria-selected="false">Redes</button></div><div role="tabpanel" id="p-software" aria-labelledby="t-software"><p class="dor">O computador está lento, travando ou com vírus.</p><ul><li>Formatação e instalação do Windows</li><li>Remoção de vírus</li><li>Correção de lentidão e travamentos</li><li>Instalação de programas e drivers</li><li>Backup dos arquivos</li></ul><button type="button" class="btn ask" data-s="Software">Pedir serviço de software</button></div><div role="tabpanel" id="p-hardware" aria-labelledby="t-hardware" hidden><p class="dor">O aparelho não liga, esquenta, desliga sozinho ou precisa de um upgrade.</p><ul><li>Diagnóstico de defeitos</li><li>Instalação de SSD e memória</li><li>Troca de fonte e outras peças</li><li>Limpeza e pasta térmica</li><li>Montagem de computador</li></ul><button type="button" class="btn ask" data-s="Hardware">Pedir serviço de hardware</button></div><div role="tabpanel" id="p-redes" aria-labelledby="t-redes" hidden><p class="dor">A internet cai, o Wi-Fi não chega no quarto ou a impressora não aparece.</p><ul><li>Configuração de roteador e Wi-Fi</li><li>Melhoria do sinal</li><li>Cabeamento</li><li>Compartilhamento de impressora e arquivos</li></ul><button type="button" class="btn ask" data-s="Redes">Pedir serviço de redes</button></div></section>
+<section id="servicos"><h2>Serviços e downloads</h2><p class="muted">Atendimento para computadores e notebooks, além de arquivos úteis.</p>
+<div class="tabs" role="tablist" aria-label="Serviços e downloads"><button type="button" role="tab" id="t-software" aria-controls="p-software" aria-selected="true" tabindex="0">Software</button><button type="button" role="tab" id="t-hardware" aria-controls="p-hardware" aria-selected="false" tabindex="-1">Hardware</button><button type="button" role="tab" id="t-redes" aria-controls="p-redes" aria-selected="false" tabindex="-1">Redes</button><button type="button" role="tab" id="t-downloads" aria-controls="p-downloads" aria-selected="false" tabindex="-1">Downloads</button></div><div role="tabpanel" id="p-software" aria-labelledby="t-software"><p class="dor">O computador está lento, travando ou com vírus.</p><ul><li>Formatação e instalação do Windows</li><li>Remoção de vírus</li><li>Correção de lentidão e travamentos</li><li>Instalação de programas e drivers</li><li>Backup dos arquivos</li></ul><button type="button" class="btn ask" data-s="Software">Pedir serviço de software</button></div><div role="tabpanel" id="p-hardware" aria-labelledby="t-hardware" hidden><p class="dor">O aparelho não liga, esquenta, desliga sozinho ou precisa de um upgrade.</p><ul><li>Diagnóstico de defeitos</li><li>Instalação de SSD e memória</li><li>Troca de fonte e outras peças</li><li>Limpeza e pasta térmica</li><li>Montagem de computador</li></ul><button type="button" class="btn ask" data-s="Hardware">Pedir serviço de hardware</button></div><div role="tabpanel" id="p-redes" aria-labelledby="t-redes" hidden><p class="dor">A internet cai, o Wi-Fi não chega no quarto ou a impressora não aparece.</p><ul><li>Configuração de roteador e Wi-Fi</li><li>Melhoria do sinal</li><li>Cabeamento</li><li>Compartilhamento de impressora e arquivos</li></ul><button type="button" class="btn ask" data-s="Redes">Pedir serviço de redes</button></div><div role="tabpanel" id="p-downloads" aria-labelledby="t-downloads" hidden><p class="dor">Ferramentas e guias úteis para o seu computador.</p>
+<div class="dl-list">
+  <article class="dl-item">
+    <div class="dl-info">
+      <h3>Suporte remoto</h3>
+      <p>Ferramenta para atendimento à distância no Windows.</p>
+      <span class="dl-meta">Link externo · Windows</span>
+    </div>
+    <a class="dl-btn" href="https://SEU-LINK-DE-SUPORTE" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Baixar</a>
+  </article>
+  <article class="dl-item">
+    <div class="dl-info">
+      <h3>Guia rápido de backup</h3>
+      <p>Passo a passo simples para proteger seus arquivos importantes.</p>
+      <span class="dl-meta">PDF · Gratuito</span>
+    </div>
+    <a class="dl-btn" href="downloads/guia-backup.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Baixar</a>
+  </article>
+  <article class="dl-item">
+    <div class="dl-info">
+      <h3>Checklist de manutenção</h3>
+      <p>Itens recomendados antes de formatar ou fazer upgrade.</p>
+      <span class="dl-meta">PDF · Gratuito</span>
+    </div>
+    <a class="dl-btn" href="downloads/checklist-manutencao.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Baixar</a>
+  </article>
+</div>
+<p class="muted dl-note">Dúvida sobre qual arquivo usar ou como instalar? <a href="#contato">Peça atendimento</a>.</p>
+</div></section>
 <section><h2>Como funciona</h2><ol>
 <li><b>Você chama no WhatsApp</b><span>Conte o que está acontecendo e informe seu bairro.</span></li>
 <li><b>Combinamos o horário</b><span>Marcamos a visita no melhor momento para os dois.</span></li>
@@ -74,13 +127,16 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding-block:32px}
 <p class="muted">WhatsApp: (98) 98509-8619</p>
 </form></section>
 </main>
-<footer class="w"><nav class="social" aria-label="Redes sociais"><a href="https://www.instagram.com/brunoarouche.ti/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@brunoarouche.ti" target="_blank" rel="noopener">TikTok</a></nav><p>@brunoarouche.ti</p><p>© 2026 Bruno Arouche · São Luís - MA</p></footer>
+<footer class="w"><nav class="social" aria-label="Redes sociais no rodapé"><a href="https://www.tiktok.com/@brunoarouche.ti" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>TikTok</a><a href="https://www.instagram.com/brunoarouche.ti/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a></nav><p>@brunoarouche.ti</p><p>© 2026 Bruno Arouche · São Luís - MA</p></footer>
 <script>
 const $=id=>document.getElementById(id);
 const tabs=[...document.querySelectorAll('[role=tab]')];
-function pick(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);$(x.getAttribute('aria-controls')).hidden=!on})}
+function pick(t){tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on})}
 tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const n=tabs[(i+d+tabs.length)%tabs.length];pick(n);n.focus()}}});
 document.querySelectorAll('.ask').forEach(b=>b.onclick=()=>{$('serv').value=b.dataset.s;$('contato').scrollIntoView()});
+function openDownloads(scroll){const t=$('t-downloads');if(!t)return;pick(t);if(scroll)$('servicos').scrollIntoView()}
+document.querySelectorAll('a[href="#downloads"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openDownloads(true);history.replaceState(null,'','#downloads')}));
+if(location.hash==='#downloads')openDownloads(true);
 $('f').addEventListener('submit',e=>{
 e.preventDefault();
 const v=id=>$(id).value.trim();
